@@ -4,7 +4,11 @@ import streamlit.components.v1 as components
 import pandas as pd
 import json
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from io import BytesIO
+
+def get_taiwan_time():
+    return datetime.now(ZoneInfo("Asia/Taipei"))
 
 # =====================================
 # 1. 網站基本設定
@@ -248,7 +252,7 @@ def select_message(item, category):
 
     # 建立溝通紀錄
     log = {
-        "時間": datetime.now().strftime(
+        "時間": get_taiwan_time().strftime(
             "%Y-%m-%d %H:%M:%S"
         ),
         "溝通分類": category,
